@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Wohnzimmer</string>
+    <string name="tagline">Eine Quelle. Ein Bildschirm. Keine Profile, keine Aufnahme, kein Multiview.</string>
+    <string name="examples">Beispiele ansehen</string>
+    <string name="add_source">Quelle hinzufügen</string>
+    <string name="your_sources">Deine Quellen</string>
+    <string name="empty_sources">Noch nichts Eigenes. Die Beispiele laufen ohne Anmeldung.</string>
+    <string name="live">Live</string>
+    <string name="movies">Filme</string>
+    <string name="series">Serien</string>
+    <string name="saved">Merken</string>
+    <string name="refresh">Aktualisieren</string>
+    <string name="remove_source">Quelle entfernen</string>
+    <string name="hint_ok">OK spielt ab. Lange OK merkt den Eintrag. Bei Live wechseln Hoch und Runter den Sender.</string>
+    <string name="loading">Wird geladen…</string>
+    <string name="empty_list">Hier ist nichts.</string>
+    <string name="m3u">M3U-Adresse</string>
+    <string name="xtream">Xtream</string>
+    <string name="save">Speichern und öffnen</string>
+    <string name="name">Name</string>
+    <string name="password">Passwort</string>
+    <string name="username">Benutzer</string>
+    <string name="server">Server</string>
+    <string name="playlist_url">Playlist-URL</string>
+    <string name="privacy">Zugangsdaten bleiben nur auf diesem Gerät. Wohnzimmer bringt keine Sender mit.</string>
+    <string name="favorite">Merken</string>
+    <string name="unfavorite">Nicht mehr merken</string>
+    <string name="add_title">Quelle hinzufügen</string>
+    <string name="continue_watch">Weiter</string>
+</resources>
