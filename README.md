@@ -2,10 +2,11 @@
 
 Persönliches Fernsehen für Android TV. Eine Quelle, ein Bildschirm.
 
-Anders als OwnTV gibt es keine Profile, keine Aufnahme, kein Multiview, kein Stalker-Portal und kein Kinder-PIN. Du bringst eine M3U-Playlist oder Xtream-Zugangsdaten mit. Die Beispiele (Deutsche Welle, NASA TV, gemeinfreie Kurzfilme) laufen ohne Anmeldung.
+Anders als OwnTV gibt es keine Profile, keine Aufnahme, kein Multiview, kein Stalker-Portal und kein Kinder-PIN. Du bringst eine M3U-Playlist mit – als Adresse, als Datei aus dem internen Speicher oder von einem USB-Stick – oder Xtream-Zugangsdaten. Die Beispiele (Deutsche Welle, NASA TV, gemeinfreie Kurzfilme) laufen ohne Anmeldung.
 
 ## Bedienung
 
+- Beim Hinzufügen: M3U-Adresse, Playlist-Datei (interner Speicher oder USB) oder Xtream
 - OK spielt ab
 - Lange OK merkt einen Eintrag
 - Bei Live wechseln Hoch und Runter den Sender

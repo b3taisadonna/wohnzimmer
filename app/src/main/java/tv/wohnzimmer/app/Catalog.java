@@ -1,6 +1,7 @@
 package tv.wohnzimmer.app;
 
 import android.content.Context;
+import android.net.Uri;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -59,7 +60,10 @@ public final class Catalog {
             List<Entry> cached = readCache(ctx, source.id);
             if (cached != null) return new Result(cached, false);
         }
-        Result result = "xtream".equals(source.kind) ? xtream(source) : m3u(source);
+        Result result;
+        if ("xtream".equals(source.kind)) result = xtream(source);
+        else if ("file".equals(source.kind)) result = fileM3u(ctx, source);
+        else result = m3u(source);
         writeCache(ctx, source.id, result.items);
         return result;
     }
@@ -154,6 +158,19 @@ public final class Catalog {
     private static Result m3u(SourceRef source) throws Exception {
         String text = Net.get(source.url, 8_000_000);
         return parseM3u(text, source.id);
+    }
+
+    private static Result fileM3u(Context ctx, SourceRef source) throws Exception {
+        Uri uri = Uri.parse(source.url);
+        try (java.io.InputStream in = ctx.getContentResolver().openInputStream(uri)) {
+            if (in == null) throw new IllegalStateException("Die Playlist-Datei ist nicht lesbar.");
+            byte[] data = Io.bytes(in, 8_000_000);
+            return parseM3u(new String(data, StandardCharsets.UTF_8), source.id);
+        } catch (java.io.FileNotFoundException e) {
+            throw new IllegalStateException("Die Playlist-Datei wurde nicht gefunden. USB-Stick prüfen.");
+        } catch (SecurityException e) {
+            throw new IllegalStateException("Kein Zugriff auf die Playlist-Datei. Bitte die Quelle neu hinzufügen.");
+        }
     }
 
     public static Result parseM3u(String text, String sourceId) {

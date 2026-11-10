@@ -11,13 +11,31 @@ import androidx.media3.common.MediaItem;
 import androidx.media3.common.PlaybackException;
 import androidx.media3.common.Player;
 import androidx.media3.datasource.DefaultHttpDataSource;
+import androidx.media3.exoplayer.DefaultRenderersFactory;
 import androidx.media3.exoplayer.ExoPlayer;
+import androidx.media3.exoplayer.mediacodec.MediaCodecInfo;
+import androidx.media3.exoplayer.mediacodec.MediaCodecSelector;
+import androidx.media3.exoplayer.mediacodec.MediaCodecUtil;
 import androidx.media3.exoplayer.source.DefaultMediaSourceFactory;
 import androidx.media3.ui.PlayerView;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class PlayerActivity extends AppCompatActivity {
+    private static final MediaCodecSelector SOFTWARE_VIDEO = (mimeType, secure, tunneling) -> {
+        List<MediaCodecInfo> infos = MediaCodecUtil.getDecoderInfos(mimeType, secure, tunneling);
+        if (!mimeType.startsWith("video/")) return infos;
+        List<MediaCodecInfo> software = new ArrayList<>();
+        for (MediaCodecInfo info : infos) {
+            if (info.softwareOnly) software.add(info);
+        }
+        return software.isEmpty() ? infos : software;
+    };
+
     private ExoPlayer player;
     private PlayerView playerView;
+    private boolean softwareVideo;
     private long pendingSeek = -1;
     private boolean seekApplied;
 
@@ -30,12 +48,22 @@ public class PlayerActivity extends AppCompatActivity {
         }
         setContentView(R.layout.activity_player);
         playerView = findViewById(R.id.player);
+        createPlayer();
+        findViewById(R.id.fav).setOnClickListener(v -> toggleFavorite());
+        playCurrent(true);
+    }
+
+    private void createPlayer() {
         DefaultHttpDataSource.Factory dataSource = new DefaultHttpDataSource.Factory()
                 .setUserAgent(Net.UA)
                 .setAllowCrossProtocolRedirects(true)
                 .setConnectTimeoutMs(15000)
                 .setReadTimeoutMs(20000);
-        player = new ExoPlayer.Builder(this)
+        DefaultRenderersFactory renderers = new DefaultRenderersFactory(this)
+                .forceDisableMediaCodecAsynchronousQueueing()
+                .setEnableDecoderFallback(true);
+        if (softwareVideo) renderers.setMediaCodecSelector(SOFTWARE_VIDEO);
+        player = new ExoPlayer.Builder(this, renderers)
                 .setMediaSourceFactory(new DefaultMediaSourceFactory(this).setDataSourceFactory(dataSource))
                 .build();
         playerView.setPlayer(player);
@@ -53,14 +81,33 @@ public class PlayerActivity extends AppCompatActivity {
 
             @Override
             public void onPlayerError(PlaybackException error) {
+                if (!softwareVideo && isCodecFailure(error)) {
+                    softwareVideo = true;
+                    playerView.post(PlayerActivity.this::restartWithSoftwareDecoder);
+                    return;
+                }
                 TextView box = findViewById(R.id.error);
                 box.setVisibility(View.VISIBLE);
                 String message = error.getMessage() == null ? "Der Stream kam nicht an." : error.getMessage();
                 box.setText("Der Stream kam nicht an.\n" + message);
             }
         });
-        findViewById(R.id.fav).setOnClickListener(v -> toggleFavorite());
-        playCurrent(true);
+    }
+
+    private static boolean isCodecFailure(PlaybackException error) {
+        String message = error.getMessage();
+        return message != null && message.contains("MediaCodec");
+    }
+
+    private void restartWithSoftwareDecoder() {
+        if (isFinishing() || isDestroyed()) return;
+        if (player != null) {
+            playerView.setPlayer(null);
+            player.release();
+            player = null;
+        }
+        createPlayer();
+        playCurrent(false);
     }
 
     private void playCurrent(boolean restore) {

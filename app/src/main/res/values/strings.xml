@@ -16,6 +16,14 @@
     <string name="loading">Wird geladen…</string>
     <string name="empty_list">Hier ist nichts.</string>
     <string name="m3u">M3U-Adresse</string>
+    <string name="file">Datei</string>
+    <string name="playlist_file">Playlist-Datei</string>
+    <string name="choose_file">Datei wählen</string>
+    <string name="no_file">Noch keine Datei gewählt.</string>
+    <string name="file_hint">M3U-Datei aus dem internen Speicher oder von einem USB-Stick.</string>
+    <string name="pick_file_first">Bitte zuerst eine Playlist-Datei wählen.</string>
+    <string name="file_unreadable">Die Datei ist nicht lesbar.</string>
+    <string name="no_file_picker">Auf diesem Gerät gibt es keinen Dateiauswähler.</string>
     <string name="xtream">Xtream</string>
     <string name="save">Speichern und öffnen</string>
     <string name="name">Name</string>

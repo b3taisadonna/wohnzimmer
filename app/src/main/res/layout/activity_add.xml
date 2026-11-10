@@ -49,6 +49,16 @@
                     android:text="@string/m3u" />
 
                 <Button
+                    android:id="@+id/mode_file"
+                    style="@style/TvButton"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:text="@string/file" />
+
+                <Button
                     android:id="@+id/mode_xtream"
                     style="@style/TvButton"
                     android:layout_width="0dp"
@@ -96,6 +106,47 @@
                     android:layout_marginTop="6dp"
                     android:hint="https://example.com/playlist.m3u"
                     android:inputType="textUri" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/file_block"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:text="@string/playlist_file"
+                    android:textColor="@color/muted" />
+
+                <Button
+                    android:id="@+id/pick_file"
+                    style="@style/TvButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:gravity="center"
+                    android:text="@string/choose_file" />
+
+                <TextView
+                    android:id="@+id/file_label"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="@string/no_file"
+                    android:textColor="@color/fg"
+                    android:textSize="18sp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="@string/file_hint"
+                    android:textColor="@color/muted"
+                    android:textSize="16sp" />
             </LinearLayout>
 
             <LinearLayout

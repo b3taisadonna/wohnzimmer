@@ -48,7 +48,8 @@ public class MainActivity extends AppCompatActivity {
         for (SourceRef source : sources) {
             Rows.Row row = new Rows.Row();
             row.title = source.name;
-            row.subtitle = "xtream".equals(source.kind) ? "Xtream" : "M3U";
+            row.subtitle = "xtream".equals(source.kind) ? "Xtream"
+                    : "file".equals(source.kind) ? "Datei" : "M3U";
             rows.add(row);
         }
         list.setAdapter(new Rows(this, rows));

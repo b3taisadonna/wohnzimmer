@@ -1,6 +1,8 @@
 package tv.wohnzimmer.app;
 
 import android.content.Context;
+import android.content.Intent;
+import android.net.Uri;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -55,6 +57,7 @@ public final class Library {
     }
 
     public static void removeSource(Context ctx, String id) {
+        SourceRef removed = find(ctx, id);
         synchronized (LOCK) {
             try {
                 JSONObject root = read(ctx);
@@ -72,11 +75,21 @@ public final class Library {
                 throw new IllegalStateException(e);
             }
         }
+        if (removed != null && "file".equals(removed.kind) && removed.url != null
+                && removed.url.startsWith("content://")) {
+            try {
+                ctx.getContentResolver().releasePersistableUriPermission(
+                        Uri.parse(removed.url), Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            } catch (Exception ignored) {
+            }
+        }
         File dir = ctx.getFilesDir();
         File[] files = dir.listFiles();
         if (files == null) return;
         for (File file : files) {
-            if (file.getName().startsWith("cache_" + id)) file.delete();
+            if (file.getName().startsWith("cache_" + id) || file.getName().startsWith("playlist_" + id)) {
+                file.delete();
+            }
         }
     }
 
