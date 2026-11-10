@@ -216,13 +216,14 @@ public class BrowseActivity extends AppCompatActivity {
 
     private void renderItems() {
         List<Rows.Row> rows = new ArrayList<>();
+        Set<String> favoriteIds = Library.favoriteIds(this);
         if (showingEpisodes && openShow != null) {
             for (Entry entry : openShow.episodes) {
-                rows.add(entryRow(entry, episodeLabel(entry)));
+                rows.add(entryRow(entry, episodeLabel(entry), favoriteIds));
             }
             setStatus(rows.isEmpty() ? "Keine Folgen." : rows.size() + " Folgen");
         } else if ("saved".equals(tab)) {
-            for (Entry entry : Library.favorites(this)) rows.add(entryRow(entry, entry.group));
+            for (Entry entry : Library.favorites(this)) rows.add(entryRow(entry, entry.group, favoriteIds));
             setStatus(rows.isEmpty() ? "Noch nichts gemerkt. Lange OK auf einen Eintrag." : rows.size() + " gemerkt");
         } else if ("series".equals(tab)) {
             for (Catalog.SeriesShow show : Catalog.seriesOf(filtered())) {
@@ -240,18 +241,18 @@ public class BrowseActivity extends AppCompatActivity {
                 if (!"Alle".equals(group) && !group.equals(entry.group)) continue;
                 String sub = entry.group;
                 if ("episode".equals(entry.kind)) sub = episodeLabel(entry);
-                rows.add(entryRow(entry, sub));
+                rows.add(entryRow(entry, sub, favoriteIds));
             }
             setStatus(rows.isEmpty() ? getString(R.string.empty_list) : rows.size() + ("live".equals(tab) ? " Sender" : " Filme"));
         }
         ((ListView) findViewById(R.id.items)).setAdapter(new Rows(this, rows));
     }
 
-    private Rows.Row entryRow(Entry entry, String subtitle) {
+    private Rows.Row entryRow(Entry entry, String subtitle, Set<String> favoriteIds) {
         Rows.Row row = new Rows.Row();
         row.entry = entry;
         row.title = entry.name;
-        boolean fav = Library.isFavorite(this, entry.id);
+        boolean fav = favoriteIds.contains(entry.id);
         row.subtitle = fav ? subtitle + " · gemerkt" : subtitle;
         return row;
     }
