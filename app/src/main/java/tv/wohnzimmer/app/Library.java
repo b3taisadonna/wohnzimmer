@@ -13,7 +13,9 @@ import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 public final class Library {
     private static final Object LOCK = new Object();
@@ -101,6 +103,20 @@ public final class Library {
             if (o != null && id.equals(o.optString("id"))) return true;
         }
         return false;
+    }
+
+    public static Set<String> favoriteIds(Context ctx) {
+        JSONArray arr = root(ctx).optJSONArray("favorites");
+        Set<String> ids = new HashSet<>();
+        if (arr == null) return ids;
+        for (int i = 0; i < arr.length(); i++) {
+            JSONObject o = arr.optJSONObject(i);
+            if (o != null) {
+                String id = o.optString("id");
+                if (!id.isEmpty()) ids.add(id);
+            }
+        }
+        return ids;
     }
 
     public static List<Entry> favorites(Context ctx) {
